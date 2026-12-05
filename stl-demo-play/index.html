@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Joint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='1.5' transform='rotate(45 8 8)' fill='%235fd4ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="grid" id="grid" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- drawing frame + title block -->
+  <div class="frame" aria-hidden="true">
+    <div class="titleblock">
+      <span id="tb-brand"></span>
+      <span>UNIVERSAL JOINT</span>
+      <span>BEND <b id="tb-bend">0°</b></span>
+      <span>θ <b id="tb-angle">0°</b></span>
+    </div>
+  </div>
+
+  <header class="top">
+    <span class="brand" id="brand"></span>
+    <a class="btn btn-ghost" id="cta-top" target="_blank" rel="noopener"></a>
+  </header>
+
+  <section class="hero" id="hero">
+    <p class="kicker" id="hero-kicker"></p>
+    <h1 id="hero-title"></h1>
+    <p class="lead" id="hero-text"></p>
+    <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+  </section>
+
+  <section class="explode-head" id="explode-head">
+    <p class="kicker" id="explode-kicker"></p>
+    <h2 id="explode-title"></h2>
+  </section>
+  <svg class="callouts" id="callouts" aria-hidden="true"></svg>
+  <table class="bom" id="bom">
+    <thead><tr><th>Item</th><th>Part</th><th>Qty</th><th>Mass</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <article class="card" id="card" aria-live="polite">
+    <p class="kicker"><span id="card-index"></span><span class="sep"></span><span id="card-qty"></span></p>
+    <h2 id="card-title"></h2>
+    <p id="card-body"></p>
+    <dl id="card-specs"></dl>
+    <p class="measured" id="card-measured">Measured from the STL</p>
+  </article>
+
+  <section class="play" id="play">
+    <p class="kicker" id="play-kicker"></p>
+    <h2 id="play-title"></h2>
+    <p class="lead" id="play-text"></p>
+    <label class="slider">
+      <span>Bend angle</span>
+      <input type="range" id="bend" min="0" max="45" step="0.5">
+      <output id="bend-out">0°</output>
+    </label>
+    <div class="chart">
+      <svg id="chart" viewBox="0 0 300 120" preserveAspectRatio="none" aria-label="Output speed over one input turn">
+        <line class="ref" x1="0" x2="300" y1="60" y2="60"></line>
+        <path class="curve" id="chart-curve"></path>
+        <line class="cursor" id="chart-cursor" y1="0" y2="120"></line>
+        <circle class="dot" id="chart-dot" r="4"></circle>
+      </svg>
+      <div class="chart-axis"><span>0°</span><span>output speed over one input turn</span><span>360°</span></div>
+    </div>
+    <dl class="readout">
+      <div><dt>Output speed now</dt><dd id="ro-now">×1.00</dd></div>
+      <div><dt>Swing per turn</dt><dd id="ro-swing">±0%</dd></div>
+    </dl>
+  </section>
+
+  <section class="outro" id="outro">
+    <h2 id="outro-title"></h2>
+    <p class="lead" id="outro-text"></p>
+    <a class="btn" id="cta-bottom" target="_blank" rel="noopener"></a>
+  </section>
+
+  <nav class="rail" id="rail" aria-label="Parts"></nav>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="status" id="status">Loading model…</div>
+
+  <main id="track"></main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
